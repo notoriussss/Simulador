@@ -14,6 +14,7 @@
     const v = el(`<section class="sheet stack">
       <div><h2>Práctica por tema</h2>
         <p class="lead" style="margin-top:6px">Respondes y ves el feedback al instante. La barra muestra cuántas preguntas dominas (acertadas 2 veces seguidas). Elige un tema o mezcla todo.</p></div>
+      <label class="row" style="gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="ordered" ${S.prefs.ordered ? 'checked' : ''}><span>Estudiar en orden (sin mezclar las preguntas del tema)</span></label>
       <div class="mastery">${rows}</div>
       <div class="row">
         <button class="btn primary" id="mix">Mezclar todo (20 preguntas)</button>
@@ -23,9 +24,11 @@
         <button class="btn" id="unseen">Solo las que nunca vi</button>
       </div>
     </section>`);
+    const ord = v.querySelector('#ordered');
+    ord.onchange = () => { S.prefs.ordered = ord.checked; S.savePrefs(); };
     const all = (f) => S.bank.filter(f).map((q) => q.id);
     const ids = (f) => S.pool(S.prefs.extra).filter(f).map((q) => q.id);
-    v.querySelectorAll('[data-t]').forEach((b) => (b.onclick = () => start(all((q) => q.t === b.dataset.t), S.topicName(b.dataset.t))));
+    v.querySelectorAll('[data-t]').forEach((b) => (b.onclick = () => start(all((q) => q.t === b.dataset.t), S.topicName(b.dataset.t), true)));
     v.querySelector('#mix').onclick = () => start(S.shuffle(S.pool(S.prefs.extra)).slice(0, 20).map((q) => q.id), 'Mezcla');
     v.querySelector('#traps').onclick = () => start(ids((q) => q.s === 'casi' || q.s === 'alias'), 'Casi sinónimos y alias');
     const dataBtn = v.querySelector('#data');
@@ -39,9 +42,9 @@
     app.appendChild(v);
   }
 
-  function start(ids, label) {
+  function start(ids, label, byTopic) {
     // Los bloques de opciones compartidas se mantienen juntos y con las mismas opciones, como en el parcial.
-    prac = { label, items: S.arrange(S.units(ids.map((id) => S.bank[id]))), i: 0, ok: 0, answered: false };
+    prac = { label, items: S.arrange(S.units(ids.map((id) => S.bank[id])), undefined, !!(byTopic && S.prefs.ordered)), i: 0, ok: 0, answered: false };
     S.go('prac');
   }
 

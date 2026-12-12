@@ -28,9 +28,9 @@
   };
 
   /* Convierte unidades en preguntas listas: baraja las unidades y las opciones. Con seedPrefix el resultado es siempre el mismo. */
-  S.arrange = (units, seedPrefix) => {
+  S.arrange = (units, seedPrefix, keepOrder) => {
     const rnd = (key) => (seedPrefix ? S.rng(S.hash(seedPrefix + key)) : Math.random);
-    return S.shuffle(units, rnd('u')).flatMap((u) => {
+    return (keepOrder ? units : S.shuffle(units, rnd('u'))).flatMap((u) => {
       if (u[0].set) {
         const order = S.shuffle(S.sets[u[0].set], rnd('s' + u[0].set));
         return u.map((q) => S.inst(q, null, order));
