@@ -12,6 +12,7 @@ sin internet solo cambia el tipo de letra). Funciona en el celular: guarda la ca
 | Robótica, Parcial 2 (ROB-05 a ROB-07) | `robotica2/index.html` | 410 |
 | Computación en la Nube, Parcial 3 (CEN-11 a CEN-14) | `nube3/index.html` | 230 |
 | Desarrollo de Software | `dessoft/index.html` | 118 |
+| Desarrollo de Software, Parcial 3 | `dessoft3/index.html` | 230 |
 
 La portada es `index.html`, con un enlace a cada curso.
 
@@ -41,7 +42,7 @@ js/                        Motor, compartido por todos los cursos
   ui.js                    Piezas de interfaz compartidas
   app.js                   Arranque y navegación
   views/                   sim.js · prac.js · err.js · cmp.js · how.js (una vista por modo)
-robotica/, robotica2/, nube/, nube2/, nube3/, dessoft/ Un curso por carpeta
+robotica/, robotica2/, nube/, nube2/, nube3/, dessoft/, patrones/, dessoft3/ Un curso por carpeta
   index.html               Página del curso: carga el motor y sus datos
   theme.css                (solo Robótica) colores y fuentes propios; los demás usan los de css/tokens.css
   data/course.js           Textos, temas y estilos de pregunta

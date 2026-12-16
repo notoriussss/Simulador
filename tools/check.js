@@ -8,7 +8,7 @@ const path = require('path');
 const vm = require('vm');
 
 const root = path.join(__dirname, '..');
-const COURSES = ['robotica', 'robotica2', 'nube', 'nube2', 'nube3', 'dessoft', 'patrones'];
+const COURSES = ['robotica', 'robotica2', 'nube', 'nube2', 'nube3', 'dessoft', 'patrones', 'dessoft3'];
 const wanted = process.argv[2] ? [process.argv[2]] : COURSES;
 let failed = false;
 
