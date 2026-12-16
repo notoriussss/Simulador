@@ -1,20 +1,9 @@
 /* Bloques de preguntas con las MISMAS 4 opciones, seguidas, cada una con una respuesta distinta (de 2 a 4 preguntas).
    Formato en js/schema.js. Van al final para no cambiar el número de las preguntas anteriores. */
 const SET = Sim.addSet;
-const X = { x: true }; // sale solo de diagramas o tablas
+
 
 // ---------- Arquitectura
-SET('ARQ', 'definiciones-arq', 'arq', SRC_A(2, '¿Qué es la arquitectura?'), [
-  ['Jerrold Grochow', 'Marco general que describe forma y estructura: componentes y cómo se ajustan.'],
-  ['ISO/IEC/IEEE 42010 (2022)', 'Conceptos o propiedades fundamentales y principios de diseño y evolución.'],
-  ['Bass, Clements y Kazman (2021)', 'Estructuras para razonar sobre el sistema: elementos, relaciones y propiedades.'],
-  ['Kruchten (1995)', 'Propuso el modelo de vistas 4+1, no una de estas definiciones.'],
-], [
-  ['La arquitectura es «un marco general que describe su forma y estructura: sus componentes y la manera en la que ajustan entre sí»:', 0],
-  ['La arquitectura son los conceptos o propiedades fundamentales de un sistema en su entorno y los principios que guían su diseño y evolución:', 1],
-  ['La arquitectura es el conjunto de estructuras necesarias para razonar sobre el sistema: elementos, relaciones y propiedades de ambos:', 2],
-]);
-
 SET('ARQ', 'atributos', 'arq', SRC_A(4, 'Atributos de calidad'), [
   ['Rendimiento', 'Concentrar operaciones críticas en pocos componentes y reducir la comunicación.'],
   ['Seguridad', 'Capas, con los recursos más críticos en las internas.'],
@@ -42,7 +31,7 @@ SET('ARQ', 'vistas-4', 'vistas', SRC_A(5, 'Modelo 4+1'), [
 // ---------- Estilos arquitectónicos
 SET('EST', 'cuando-usar', 'estilos', 'Diseño de la Arquitectura · lám. 7-10 · Cuándo usarlo', [
   ['Repositorio', 'Grandes volúmenes de datos compartidos y duraderos (un IDE).'],
-  ['Tubería y filtro', 'Procesamiento por lotes o por transacciones (compiladores, Unix).'],
+  ['Tubería y filtro', 'Procesamiento por lotes o por transacciones (como un compilador).'],
   ['En capas', 'Construir sobre sistemas existentes o repartir el desarrollo entre equipos.'],
   ['Cliente-servidor', 'Datos compartidos a los que se accede desde muchos lugares.'],
 ], [
@@ -50,30 +39,6 @@ SET('EST', 'cuando-usar', 'estilos', 'Diseño de la Arquitectura · lám. 7-10 �
   ['Cuándo usarlo: procesamiento de datos por lotes o por transacciones.', 1],
   ['Cuándo usarlo: al construir sobre sistemas existentes, o cuando varios equipos se reparten el desarrollo.', 2],
   ['Cuándo usarlo: datos compartidos a los que se accede desde muchos lugares.', 3],
-]);
-
-SET('EST', 'desventajas', 'estilos', 'Diseño de la Arquitectura · lám. 7-13 · Desventajas', [
-  ['Repositorio', 'Punto único de falla, cuello de botella, difícil de distribuir.'],
-  ['Arquitectura en capas', 'Difícil mantener una separación limpia; cada solicitud atraviesa varias capas.'],
-  ['Llamar y regresar', 'Poco adecuada para concurrencia; los cambios altos se propagan hacia abajo.'],
-  ['Orientada a objetos', 'Hay que conocer la identidad del objeto; cambiar una interfaz afecta a todos.'],
-], [
-  ['Desventaja: punto único de falla y posible cuello de botella.', 0],
-  ['Desventaja: en la práctica es difícil mantener una separación limpia.', 1],
-  ['Desventaja: los cambios en los niveles altos se propagan hacia abajo.', 2],
-  ['Desventaja: para invocar a un componente hay que conocer su identidad.', 3],
-]);
-
-SET('EST', 'ventajas', 'estilos', 'Diseño de la Arquitectura · lám. 8-14 · Ventajas', [
-  ['Tubería y filtro', 'Se agregan etapas sin alterar las demás.'],
-  ['Arquitectura en capas', 'Se sustituye una capa completa si se mantiene su interfaz.'],
-  ['RPC', 'Reparte la carga con un modelo de programación familiar.'],
-  ['MVC', 'Varias vistas del mismo modelo.'],
-], [
-  ['Ventaja: se agregan etapas sin alterar las demás.', 0],
-  ['Ventaja: se puede sustituir una pieza completa si se mantiene su interfaz.', 1],
-  ['Ventaja: reparte la carga de trabajo con un modelo de programación familiar para el desarrollador.', 2],
-  ['Ventaja: permite varias vistas del mismo modelo.', 3],
 ]);
 
 SET('EST', 'mvc-3', 'mvc', SRC_A(15, 'Responsabilidades MVC'), [
@@ -109,7 +74,7 @@ SET('GP', 'proceso-riesgo', 'riesgo', 'Gestión de Proyectos · lám. 6 · Diagr
   ['Etapa del proceso de gestión de riesgo cuyo resultado es la lista de riesgos prioritarios:', 1],
   ['Etapa del proceso de gestión de riesgo cuyo resultado son los planes de contingencia:', 2],
   ['Etapa del proceso de gestión de riesgo cuyo resultado es la valoración del riesgo:', 3],
-], X);
+]);
 
 SET('GP', 'factores-personal', 'personal', 'Gestión de Proyectos · lám. 8 · Gestión del personal', [
   ['Consistencia', 'Trato similar para todos.'],
@@ -122,17 +87,6 @@ SET('GP', 'factores-personal', 'personal', 'Gestión de Proyectos · lám. 8 · 
   ['Desarrollar un ambiente laboral donde se consideren todas las visiones:', 2],
   ['Ser honesto acerca de lo que está bien y lo que está mal en el proyecto:', 3],
 ]);
-
-SET('GP', 'calendarizacion', 'gestion', 'Gestión de Proyectos · lám. 12 · Diagrama de calendarización', [
-  ['Identificar actividades', 'Primera; recibe requerimientos y diseño.'],
-  ['Identificar dependencia entre actividades', 'Segunda.'],
-  ['Estimar recursos para actividades', 'Tercera; a ella vuelve el ciclo.'],
-  ['Crear gráficas de proyecto', 'Última; produce la gráfica de barras.'],
-], [
-  ['Actividad de la calendarización que recibe la información de requerimientos y diseño de software:', 0],
-  ['Actividad de la calendarización que produce la gráfica de barras del calendario:', 3],
-  ['Actividad de la calendarización a la que se regresa desde la última actividad del ciclo:', 2],
-], X);
 
 // ---------- Estimación
 SET('EC', 'tecnicas', 'estimacion', 'Gestión de Proyectos · lám. 15-19 · Técnicas de estimación', [
@@ -188,22 +142,10 @@ SET('PR', 'tipos-prueba-2', 'tipos', 'Pruebas de Sistemas · lám. 10-18 · Tipo
   ['Pruebas de aceptación', 'Requerimientos de negocio y criterios de aceptación.'],
   ['Pruebas basadas en hilos', 'Estrategia de integración para un evento del sistema.'],
 ], [
-  ['Se enfoca en las acciones visibles para el usuario y en las salidas reconocibles por él (Pressman, 2010):', 0],
+  ['Se enfoca en las acciones visibles para el usuario y en las salidas reconocibles por él:', 0],
   ['Su objetivo es recolectar métricas y definir objetivos por alcanzar:', 1],
   ['Verifican que el software esté acorde a las especificaciones iniciales y criterios de aceptación:', 2],
   ['Integra un conjunto de clases para responder a un evento del sistema:', 3],
-]);
-
-SET('PR', 'aerolinea', 'tipos', 'Pruebas de Sistemas · lám. 26-31 · Identificar el tipo de prueba', [
-  ['Prueba de unidad', 'Una función suelta en todos sus casos.'],
-  ['Prueba de humo', 'Verificación rápida de lo básico tras una versión.'],
-  ['Prueba de regresión', 'Que una corrección no rompa lo que funcionaba.'],
-  ['Prueba de integración', 'Módulos que deben comunicarse bien.'],
-], [
-  ['Aerolínea: verificar calcular_precio_final(vuelo, tasas) para cada caso (adultos, niños, descuento).', 0],
-  ['Aerolínea: nueva versión; saber rápido si se puede iniciar la app, iniciar sesión y buscar un vuelo.', 1],
-  ['Aerolínea: tras corregir pagos, asegurar que la búsqueda de vuelos, que funcionaba, no se rompió.', 2],
-  ['Aerolínea: la interfaz debe comunicarse bien con inventario de asientos y cálculo de tarifas.', 3],
 ]);
 
 SET('AT', 'tdd-ventajas', 'tdd', 'Pruebas de Sistemas · lám. 24 · Ventajas de TDD', [

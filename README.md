@@ -12,7 +12,7 @@ sin internet solo cambia el tipo de letra). Funciona en el celular: guarda la ca
 | Robótica, Parcial 2 (ROB-05 a ROB-07) | `robotica2/index.html` | 410 |
 | Computación en la Nube, Parcial 3 (CEN-11 a CEN-14) | `nube3/index.html` | 230 |
 | Desarrollo de Software | `dessoft/index.html` | 118 |
-| Desarrollo de Software, Parcial 3 | `dessoft3/index.html` | 230 |
+| Desarrollo de Software, Parcial 3 | `dessoft3/index.html` | 160 |
 
 La portada es `index.html`, con un enlace a cada curso.
 
